@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { margin-bottom: 20px; }
+        input, button { padding: 10px; margin: 5px; }
+        img { max-width: 512px; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Stable Diffusion Image Generator</h1>
+    <form method="POST">
+        <label for="prompt">Prompt:</label><br>
+        <input type="text" id="prompt" name="prompt" required><br>
+        <label for="num_images">Number of Images:</label><br>
+        <input type="number" id="num_images" name="num_images" value="1" min="1" max="10"><br>
+        <button type="submit">Generate Images</button>
+    </form>
+    {% if images %}
+        <h2>Generated Images:</h2>
+        {% for image in images %}
+            <img src="/generated_images/{{ image }}" alt="Generated Image">
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
